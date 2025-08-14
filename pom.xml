@@ -65,13 +65,13 @@
                         <suiteXmlFile>testng.xml</suiteXmlFile>
                     </suiteXmlFiles>
                     <parallel>methods</parallel>
-                    <!--suppress UnresolvedMavenProperty -->
-                    <threadCount>${threads}</threadCount>
                     <systemPropertyVariables>
                         <!--suppress UnresolvedMavenProperty -->
                         <browser>${browser}</browser>
                         <!--suppress UnresolvedMavenProperty -->
                         <headless>${headless}</headless>
+                        <!--suppress UnresolvedMavenProperty -->
+                        <threadCount>${threads}</threadCount>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>
