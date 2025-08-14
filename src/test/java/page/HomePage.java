@@ -21,7 +21,7 @@ public class HomePage {
         wait.until(ExpectedConditions.presenceOfElementLocated(iconCustomer)).click();
 
     }
-    public void clickgroup(){
+    public void clickGroup(){
         for (int i = 0; i < 10; i++) {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(1));
             List<WebElement> elements = driver.findElements(group);
@@ -35,7 +35,7 @@ public class HomePage {
         }
 
     }
-    public  void clickcustomer() {
+    public  void clickCustomer() {
         for (int i = 0; i < 10; i++) {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(1));
             List<WebElement> elements = driver.findElements(customer);

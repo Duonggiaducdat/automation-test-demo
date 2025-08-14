@@ -33,7 +33,7 @@ public class CreateCus extends BaseTest {
     @Test(priority = 1, dataProvider = "customerData", dataProviderClass = provider.CustomerData.class)
     public void createNewCustomerSuccessfully(int year, int month, int day, String gender, String group, String Note) throws InterruptedException {
         homePage.clickIconCustomer();
-        homePage.clickcustomer();
+        homePage.clickCustomer();
         customerPage.clickCreateCus();
         String Name = customerPage.getName();
         customerPage.getPhone();
@@ -51,14 +51,14 @@ public class CreateCus extends BaseTest {
     @Test(priority = 2)
     public void searchPhone() throws InterruptedException {
         homePage.clickIconCustomer();
-        homePage.clickcustomer();
+        homePage.clickCustomer();
         Assert.assertTrue(customerPage.checkSearch("0976"),"Không tìm thấy số điện thoại");
     }
 
     @Test(priority = 3)
     public void createGroup() throws InterruptedException {
         homePage.clickIconCustomer();
-        homePage.clickgroup();
+        homePage.clickGroup();
         groupPage.clickCreateGroup();
         String a = groupPage.setInputGroupName();
         groupPage.setDescribe();
@@ -73,7 +73,7 @@ public class CreateCus extends BaseTest {
     @Test(priority = 4)
     public void deleteGroup() throws InterruptedException{
         homePage.clickIconCustomer();
-        homePage.clickgroup();
+        homePage.clickGroup();
         groupPage.deleteGroup();
     }
 }
