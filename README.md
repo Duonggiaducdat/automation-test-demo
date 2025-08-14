@@ -1,4 +1,4 @@
-# git-demo-project
+# Training Auto
 
 
 
@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://git.fpt.net/datdgd/git-demo-project.git
+git remote add origin https://git.fpt.net/isc/automation-test/training-auto.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-- [ ] [Set up project integrations](https://git.fpt.net/datdgd/git-demo-project/-/settings/integrations)
+- [ ] [Set up project integrations](https://git.fpt.net/isc/automation-test/training-auto/-/settings/integrations)
 
 ## Collaborate with your team
 
