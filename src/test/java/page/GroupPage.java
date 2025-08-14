@@ -24,10 +24,6 @@ public class GroupPage {
     private By confirmCreateGroup =By.xpath("//span[text()='Tạo nhóm']//parent::button[@type='submit']");
     private By notification = By.xpath("//div[@class='ant-notification-notice-message']");
     private By resultGroupName = By.xpath("//tr[@class='ant-table-measure-row']//following::span[@class='dotdotdot___x8NrQ'][1]");
-    public String getResultGroupName(){
-        WebElement result = driver.findElement(resultGroupName);
-        return result.getText();
-    }
     public String notification(){
         WebElement noti = wait.until(ExpectedConditions.visibilityOfElementLocated(notification));
         return noti.getText();
@@ -51,8 +47,15 @@ public class GroupPage {
         wait.until(ExpectedConditions.presenceOfElementLocated(inputGroupName)).sendKeys(groupName);
         return groupName;
     }
+    public boolean checkNameGroup(String nameInTable){
+        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//table")));
+        List<WebElement> groupCells = driver.findElements(
+                By.xpath(String.format("//a[text()='%s']", nameInTable))
+        );
+        return !groupCells.isEmpty();
+    }
     public void clickCreateGroup(){
-        driver.findElement(createGroup).click();
+        wait.until(ExpectedConditions.presenceOfElementLocated(createGroup)).click();
     }
 
     public GroupPage(WebDriver driver) {

@@ -1,6 +1,4 @@
 package page;
-
-import org.checkerframework.checker.units.qual.A;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -27,7 +25,7 @@ public class CustomerPage {
     By date = By.xpath("//div[@class='ant-picker']");
     By gender = By.xpath("//span[@title='Khác']");
     By ddlGroup = By.xpath("//span[@class='ant-select-selection-placeholder' and text()='Nhóm']");
-    By txtNote = By.id("note");
+    By txtNote = By.xpath("//textarea[@placeholder='Ghi chú']");
     By txtSearch =By.xpath("//input[@id='rc_select_0']");
     By btnSearch = By.xpath("//span[text()='Tìm kiếm']");
     public boolean checkSearch(String phone){
@@ -41,6 +39,7 @@ public class CustomerPage {
         return !phoneCells.isEmpty();
     }
     public boolean checkName(String nameInTable){
+        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//table")));
         List<WebElement> customerCells = driver.findElements(
                 By.xpath(String.format("//td[text()='%s']", nameInTable))
         );
@@ -60,6 +59,7 @@ public class CustomerPage {
         buttonConfirmSave.click();
     }
     public void enterNote(String note){
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);",driver.findElement(txtNote));
         wait.until(ExpectedConditions.presenceOfElementLocated(txtNote)).sendKeys(note);
     }
     public  void  selectGroup(String group) {
@@ -112,12 +112,12 @@ public class CustomerPage {
     public String getName(){
         WebElement inputName = wait.until(ExpectedConditions.presenceOfElementLocated(txtName));
         inputName.sendKeys("Duong Gia Duc Dat " + UUID.randomUUID().toString().substring(0, 4));
-        return inputName.getText();
+        return inputName.getAttribute("value");
     }
     public String getPhone(){
         WebElement inputPhoneNumber = wait.until(ExpectedConditions.presenceOfElementLocated(txtPhone));
         inputPhoneNumber.sendKeys("09" + String.format("%08d", new Random().nextInt(90000000)));
-        return inputPhoneNumber.getText();
+        return inputPhoneNumber.getAttribute("value");
     }
     public void clickCreateCus (){
         wait.until(ExpectedConditions.presenceOfElementLocated(btnCreateCus)).click();
@@ -125,7 +125,7 @@ public class CustomerPage {
 
     public CustomerPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(60));
         this.actions = new Actions(driver);
 
     }

@@ -1,36 +1,23 @@
 package base;
-
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
-import org.openqa.selenium.remote.DesiredCapabilities;
-import org.openqa.selenium.remote.RemoteWebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.ITestContext;
-import org.testng.ITestResult;
 import org.testng.annotations.*;
-
-import java.net.MalformedURLException;
-import java.net.URL;
 import java.time.Duration;
-import java.util.concurrent.TimeUnit;
 
 public class BaseTest  {
     private static ThreadLocal<WebDriver> driverThread = new ThreadLocal<>();
 
     @BeforeMethod
     @Parameters("browser")
-    public void setUp(@Optional("chrome") String browser, ITestContext context) throws MalformedURLException {
+    public void setUp(@Optional("chrome") String browser, ITestContext context) {
         WebDriver driver;
         Proxy proxy = new Proxy();
         proxy.setHttpProxy("proxy.hcm.fpt.vn:80");
         proxy.setSslProxy("proxy.hcm.fpt.vn:80");
-//        proxy.setNoProxy("portal-sop-uat.fpt.vn,fpt.vn");
-//        System.setProperty("webdriver.chrome.driver","E:\\chromedriver-win64\\chromedriver.exe");
-//        DesiredCapabilities caps = new DesiredCapabilities(); Selenium 3
         switch (browser.toLowerCase()){
             case "chrome":
                 ChromeOptions chromeOptions = new ChromeOptions();
@@ -39,9 +26,6 @@ public class BaseTest  {
                 break;
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
-//                firefoxOptions.setProxy(proxy);
-//                firefoxOptions.setBrowserVersion("102.0");
-//                firefoxOptions.setPlatformName("LINUX");
                 driver = new FirefoxDriver(firefoxOptions);
                 break;
             default:
