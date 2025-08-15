@@ -17,8 +17,26 @@ public class HomePage {
     private By iconCustomer = By.xpath("//span[@title='Quản lý khách hàng']//span[@class='anticon']");
     private By group = By.xpath("//li[@title='Nhóm']");
     private By customer = By.xpath("//li[@title='Khách hàng']");
-    public void clickIconCustomer() throws InterruptedException {
-        wait.until(ExpectedConditions.presenceOfElementLocated(iconCustomer)).click();
+    public HomePage(WebDriver driver) {
+        this.driver = driver;
+        this.actions = new Actions(driver);
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    public void clickElement(By locator){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).click();
+    }
+    public void sendKeysElement(By locator, String text){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).click();
+        WebElement element =  wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        element.clear();
+        element.sendKeys(text);
+    }
+    public void wait(By locator){
+        wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+    }
+    public void clickIconCustomer() {
+        clickElement(iconCustomer);
 
     }
     public void clickGroup(){
@@ -28,10 +46,10 @@ public class HomePage {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
             if (!elements.isEmpty() && elements.get(0).isDisplayed()) {
                 System.out.println("Lần:"+ i);
-                wait.until(ExpectedConditions.presenceOfElementLocated(group)).click();
+                clickElement(group);
                 break;
             }
-            wait.until(ExpectedConditions.presenceOfElementLocated(iconCustomer)).click();
+            clickElement(iconCustomer);
         }
 
     }
@@ -42,16 +60,10 @@ public class HomePage {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
             if (!elements.isEmpty() && elements.get(0).isDisplayed()) {
                 System.out.println("Lần:"+ i);
-                wait.until(ExpectedConditions.presenceOfElementLocated(customer)).click();
+                clickElement(customer);
                 break;
             }
-            wait.until(ExpectedConditions.presenceOfElementLocated(iconCustomer)).click();
+            clickElement(iconCustomer);
         }
     }
-    public HomePage(WebDriver driver) {
-        this.driver = driver;
-        this.actions = new Actions(driver);
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-    }
-
 }

@@ -2,6 +2,7 @@ package page;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -12,10 +13,22 @@ public class LoginPage {
     WebDriver driver;
     Actions actions;
     WebDriverWait wait;
+    private By userName = By.id("basic_username");
+    private By passWord =By.id("basic_password");
+    private By btnLogin = By.xpath("//span[text()='Login']");
+    public void clickElement(By locator){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).click();
+    }
+    public void sendKeysElement(By locator, String text){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).click();
+        WebElement element =  wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        element.clear();
+        element.sendKeys(text);
+    }
     public void login(String username,String password){
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.id("basic_username"))).sendKeys(username);
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.id("basic_password"))).sendKeys(password);
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//span[text()='Login']"))).click();
+        sendKeysElement(userName,username);
+        sendKeysElement(passWord,password);
+        clickElement(btnLogin);
     }
     public LoginPage(WebDriver driver) {
         this.driver = driver;

@@ -24,12 +24,39 @@ public class GroupPage {
     private By confirmCreateGroup =By.xpath("//span[text()='Tạo nhóm']//parent::button[@type='submit']");
     private By notification = By.xpath("//div[@class='ant-notification-notice-message']");
     private By resultGroupName = By.xpath("//tr[@class='ant-table-measure-row']//following::span[@class='dotdotdot___x8NrQ'][1]");
-    public String notification(){
-        WebElement noti = wait.until(ExpectedConditions.visibilityOfElementLocated(notification));
+    private By table =By.xpath("//table");
+    private By checkBox =By.xpath("//thead/tr//input[@type='checkbox']");
+    private By btxDelete = By.xpath("//span[text()='Đã chọn: ']//following-sibling::button//span[text()='Xóa']");
+    private By confirmDelete =By.xpath("//h2[text()='Bạn có chắc chắn xoá các nhóm đã chọn?']//parent::div//following::span[text()='Xóa']");
+    private By noti = By.xpath("//div[@class='ant-notification-notice-message']");
+
+    public GroupPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.actions = new Actions(driver);
+    }
+    public void clickElement(By locator){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).click();
+    }
+    public void sendKeysElement(By locator, String text){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).click();
+        WebElement element =  wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        element.clear();
+        element.sendKeys(text);
+    }
+    public void wait(By locator){
+        wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+    }
+
+    public String getText(By locator){
+        WebElement noti = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
         return noti.getText();
     }
+    public String getTextNotification(){
+        return getText(notification);
+    }
     public void clickConfirmCreateGroup(){
-        wait.until(ExpectedConditions.presenceOfElementLocated(confirmCreateGroup)).click();
+        clickElement(confirmCreateGroup);
     }
     public void clickRandomColorGroup(){
         List < WebElement> radioButtons = driver.findElements(colorGroup);
@@ -40,28 +67,22 @@ public class GroupPage {
         radioButtons.get(randomIndex).click();
     }
     public void setDescribe(){
-        wait.until(ExpectedConditions.presenceOfElementLocated(describe)).sendKeys("Đây là mô tả");
+        sendKeysElement(describe,"Đây là mô tả");
     }
     public String setInputGroupName(){
         String groupName = "Group" + UUID.randomUUID().toString().substring(0,4);
-        wait.until(ExpectedConditions.presenceOfElementLocated(inputGroupName)).sendKeys(groupName);
+        sendKeysElement(inputGroupName,groupName);
         return groupName;
     }
     public boolean checkNameGroup(String nameInTable){
-        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//table")));
+        wait(table);
         List<WebElement> groupCells = driver.findElements(
                 By.xpath(String.format("//a[text()='%s']", nameInTable))
         );
         return !groupCells.isEmpty();
     }
     public void clickCreateGroup(){
-        wait.until(ExpectedConditions.presenceOfElementLocated(createGroup)).click();
-    }
-
-    public GroupPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        this.actions = new Actions(driver);
+        clickElement(createGroup);
     }
     public void deleteGroup() throws InterruptedException {
         List<WebElement> paginationOption = driver.findElements(By.xpath("//li[@title='3']"));
@@ -73,10 +94,10 @@ public class GroupPage {
                 if (!groupToDelete.isEmpty()) {
                     break;
                 } else {
-                    wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//thead/tr//input[@type='checkbox']"))).click();
-                    wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//span[text()='Đã chọn: ']//following-sibling::button//span[text()='Xóa']"))).click();
-                    wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//h2[text()='Bạn có chắc chắn xoá các nhóm đã chọn?']//parent::div//following::span[text()='Xóa']"))).click();
-                    String kq = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//div[@class='ant-notification-notice-message']"))).getText();
+                    clickElement(checkBox);
+                    clickElement(btxDelete);
+                    clickElement(confirmDelete);
+                    String kq = getText(noti);
                     Assert.assertEquals(kq,"Xóa nhóm thành công");
                     Thread.sleep(1000);
                 }

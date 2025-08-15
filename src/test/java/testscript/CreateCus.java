@@ -49,7 +49,7 @@ public class CreateCus extends BaseTest {
 
     }
     @Test(priority = 2)
-    public void searchPhone() throws InterruptedException {
+    public void searchPhone() {
         homePage.clickIconCustomer();
         homePage.clickCustomer();
         Assert.assertTrue(customerPage.checkSearch("0976"),"Không tìm thấy số điện thoại");
@@ -64,7 +64,7 @@ public class CreateCus extends BaseTest {
         groupPage.setDescribe();
         groupPage.clickRandomColorGroup();
         groupPage.clickConfirmCreateGroup();
-        String b= groupPage.notification();
+        String b= groupPage.getTextNotification();
         getDriver().navigate().refresh();
         Assert.assertEquals(b, "Thêm nhóm thành công");
         Assert.assertTrue(groupPage.checkNameGroup(a));
