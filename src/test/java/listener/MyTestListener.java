@@ -13,24 +13,24 @@ import java.io.File;
 public class MyTestListener implements ITestListener {
     @Override
     public void onStart(ITestContext contextStart){
-        System.out.println("Chạy <test> thành công: " + contextStart.getName());
+        System.out.println(String.format("Chạy %s thành công", contextStart.getName()));
 
     }
     @Override
     public void onFinish(ITestContext contextFinish){
-        System.out.println("Hoàn tất <test> thành công: " + contextFinish.getName());
+        System.out.println(String.format("Hoàn tất %s thành công", contextFinish.getName()));
     }
     @Override
     public void onTestStart(ITestResult resultStart){
-        System.out.println("Chạy methods thành công: " + resultStart.getName());
+        System.out.println(String.format("Chạy %s thành công" , resultStart.getName()));
     }
     @Override
     public void onTestSuccess(ITestResult resultSuccess){
-        System.out.println("Methods đã pass: " + resultSuccess.getName());
+        System.out.println(String.format("%s đã pass" , resultSuccess.getName()));
     }
     @Override
     public void onTestFailure (ITestResult resultFailure){
-        System.out.println("Methods đã failure: " + resultFailure.getName());
+        System.out.println(String.format("%s đã failure" , resultFailure.getName()));
         try {
 
             WebDriver driver = (WebDriver) resultFailure.getTestContext().getAttribute("driver");
@@ -48,7 +48,7 @@ public class MyTestListener implements ITestListener {
 
     @Override
     public void onTestSkipped (ITestResult resultSkip){
-        System.out.println("Methods đã bỏ qua: " + resultSkip.getName());
+        System.out.println(String.format("%s đã bỏ qua ", resultSkip.getName()));
     }
     @Override
     public void onTestFailedButWithinSuccessPercentage(ITestResult result){
