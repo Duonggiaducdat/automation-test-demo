@@ -1,4 +1,5 @@
 package page;
+import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -10,14 +11,11 @@ import org.testng.Assert;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Random;
 import java.util.UUID;
 
-public class CustomerPage {
-    WebDriver driver;
-
-    Actions actions;
-    WebDriverWait wait;
+public class CustomerPage extends BasePage {
     private By btnCreateCus = By.xpath("//span[text()='Thêm khách hàng']");
     private By txtName = By.xpath("//input[@id='name']");
     private By txtPhone = By.xpath("//input[@id='phone.0']");
@@ -36,31 +34,12 @@ public class CustomerPage {
     private By calendar = By.xpath("//button[@class='ant-picker-year-btn']");
     private By backYear= By.xpath("//button[@class='ant-picker-header-super-prev-btn']");
     public CustomerPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        this.actions = new Actions(driver);
-
-    }
-    public void clickElement(By locator){
-        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).click();
-    }
-    public void sendKeysElement(By locator, String text){
-        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).click();
-        WebElement element =  wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-        element.clear();
-        element.sendKeys(text);
-    }
-    public void wait(By locator){
-        wait.until(ExpectedConditions.presenceOfElementLocated(locator));
-    }
-    public String getTextElement(By locator){
-        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-        return element.getText();
+        super(driver);
     }
     public boolean checkSearch(String phone){
         sendKeysElement(txtSearch,phone);
         clickElement(btnSearch);
-        wait(table);
+        waitForElement(table);
         List<WebElement> phoneCells = driver.findElements(
                 By.xpath(String.format("//span[contains(text(),'%s')]", phone))
         );
@@ -68,15 +47,14 @@ public class CustomerPage {
         return !phoneCells.isEmpty();
     }
     public boolean checkName(String nameInTable){
-        wait(table);
+        waitForElement(table);
         List<WebElement> customerCells = driver.findElements(
                 By.xpath(String.format("//span[text()='%s']", nameInTable))
         );
         return !customerCells.isEmpty();
     }
-    public void checkNoti(){
-        String notificationMessage = getTextElement(notiCus);
-        Assert.assertEquals(notificationMessage,"Tạo khách hàng thành công!");
+    public String checkNoti(){
+        return getText(notiCus);
     }
     public void clickSave(){
         clickElement(btnSaveInfo);
@@ -90,16 +68,21 @@ public class CustomerPage {
         WebElement element = driver.findElement(ddlGroup);
         actions.moveToElement(element).pause(Duration.ofSeconds(1)).click().perform();
         WebElement dropdownGroup = driver.findElement(dropdownGroupList);
+        boolean found = false;
         for (int i = 0; i < 10; i++) {
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(1));
             List<WebElement> groupOptions = driver.findElements(By.xpath(String.format("//div[@label='%s']",group)));
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
             if (!groupOptions.isEmpty()) {
                 actions.moveToElement(groupOptions.get(0)).click().perform();
+                found = true;
                 break;
             } else {
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollTop= arguments[0].scrollTop + 200;", dropdownGroup);
             }
+        }
+        if(!found){
+            throw new NoSuchElementException("Không tìm thấy group:"+group);
         }
     }
 

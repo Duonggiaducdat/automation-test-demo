@@ -19,7 +19,7 @@ public class CreateCus extends BaseTest {
 
     @BeforeMethod
     @Parameters({"username", "password"})
-    public void setUplogin(@Optional("qc.phucdn7") String username,@Optional("1") String password) {
+    public void setUplogin(@Optional("qc.kietht5") String username,@Optional("1") String password) {
         loginPage = new LoginPage(getDriver());
         groupPage = new GroupPage(getDriver());
         customerPage = new CustomerPage(getDriver());
@@ -44,15 +44,15 @@ public class CreateCus extends BaseTest {
         customerPage.selectGroup(group);
         customerPage.enterNote(Note);
         customerPage.clickSave();
-        customerPage.checkNoti();
+        Assert.assertEquals(customerPage.checkNoti(),"Tạo khách hàng thành công!");
         Assert.assertTrue(customerPage.checkName(Name));
 
     }
-    @Test(priority = 2)
-    public void searchPhone() {
+    @Test(priority = 2, dataProvider = "phoneData", dataProviderClass = provider.CustomerData.class)
+    public void searchPhone(String phone) {
         homePage.clickIconCustomer();
         homePage.clickCustomer();
-        Assert.assertTrue(customerPage.checkSearch("0976"),"Không tìm thấy số điện thoại");
+        Assert.assertTrue(customerPage.checkSearch(phone),"Không tìm thấy số điện thoại");
     }
 
     @Test(priority = 3)
@@ -74,6 +74,6 @@ public class CreateCus extends BaseTest {
     public void deleteGroup() throws InterruptedException{
         homePage.clickIconCustomer();
         homePage.clickGroup();
-        groupPage.deleteGroup();
+        groupPage.deleteGroup("Group");
     }
 }

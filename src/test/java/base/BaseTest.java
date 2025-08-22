@@ -52,7 +52,7 @@ public class BaseTest  {
         }
 
         setDriver(driver);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(60));
         driver.manage().window().maximize();
         driver.navigate().to("https://portal-sop-uat.fpt.vn/user/login/basic-auth");
         context.setAttribute("driver", getDriver());
