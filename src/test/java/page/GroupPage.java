@@ -57,7 +57,7 @@ public class GroupPage extends BasePage {
         return groupName;
     }
     public boolean checkNameGroup(String nameInTable){
-        waitForElement(table);
+        waitForPageLoad();
         moveChatBox();
         while (true){
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(1));
@@ -93,7 +93,7 @@ public class GroupPage extends BasePage {
                 clickElement(btxDelete);
                 clickElement(confirmDelete);
                 driver.navigate().refresh();
-                waitForElement(table);
+                waitForPageLoad();
                 moveChatBox();
             }
             if(getElement(nextPage).isEnabled()){

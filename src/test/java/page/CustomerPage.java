@@ -39,7 +39,7 @@ public class CustomerPage extends BasePage {
     public boolean checkSearch(String phone){
         sendKeysElement(txtSearch,phone);
         clickElement(btnSearch);
-        waitForElement(table);
+        waitForPageLoad();
         List<WebElement> phoneCells = driver.findElements(
                 By.xpath(String.format("//span[contains(text(),'%s')]", phone))
         );
@@ -47,7 +47,7 @@ public class CustomerPage extends BasePage {
         return !phoneCells.isEmpty();
     }
     public boolean checkName(String nameInTable){
-        waitForElement(table);
+        waitForPageLoad();
         List<WebElement> customerCells = driver.findElements(
                 By.xpath(String.format("//span[text()='%s']", nameInTable))
         );
