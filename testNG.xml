@@ -10,13 +10,7 @@
         <parameter name="username" value="qc.kietht5"/>
         <parameter name="password" value="1"/>
         <classes >
-            <class name="testscript.CreateCus" >
-                <methods >
-                    <include name="createNewCustomerSuccessfully"/>
-                    <include name="createGroup"/>
-                    <include name="deleteGroup"/>
-                    <include name="searchPhone"/>
-                </methods>
+            <class name="testscript.NotificationManagementTest">
             </class>
         </classes>
     </test>
