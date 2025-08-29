@@ -88,7 +88,6 @@ public class BasePage {
     public String checkRedirectNewTab(By locator){
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(false);", getElement(locator));
         clickElement(locator);
-//        actions.moveToElement(getElement(locator)).click().perform();
         String originalWindow = driver.getWindowHandle();
         if(driver.getWindowHandles().size() > 1){
             for (String windowHandle : driver.getWindowHandles()){
