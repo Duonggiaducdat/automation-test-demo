@@ -256,6 +256,20 @@ public class AddNotificationPage extends BasePage {
         driver.findElement(inputUploadVideo).sendKeys(filePath);
     }
 
+    public boolean isNotificationTypeValid(String notiType, String title) {
+        List<String> types = Arrays.asList(
+                "Bản cập nhật mới",
+                "Tính năng mới",
+                "Bảo trì hệ thống",
+                "Khảo sát"
+        );
+        if (types.contains(notiType)) {
+            return title.equals(notiType);
+        } else {
+            return title.isEmpty();
+        }
+    }
+
     public boolean checkVideoPreview() {
         try {
             getElement(videoInPreview);
@@ -317,9 +331,9 @@ public class AddNotificationPage extends BasePage {
         return getText(msgErrorButtonNameRequired);
     }
 
-    public void setNameButton() {
+    public void setNameButton(String text) {
         clearText(txtNameButton);
-        sendKeysElement(txtNameButton, "Check input");
+        sendKeysElement(txtNameButton, text);
     }
 
 }

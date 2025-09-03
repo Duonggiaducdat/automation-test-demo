@@ -3,6 +3,7 @@ package provider;
 import org.testng.annotations.DataProvider;
 
 import java.io.File;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
@@ -24,16 +25,18 @@ public class NotificationData {
 
     @DataProvider(name = "videoProvider")
     public Object[][] videoProvider() {
+        Path fileVideo = Paths.get("src", "test", "resources", "abc.mp4").toAbsolutePath();
         return new Object[][]{
-                {Paths.get("D:\\New folder\\training-auto\\src\\test\\resources\\abc.mp4")}
+                {fileVideo}
 
         };
     }
 
     @DataProvider(name = "pictureProvider")
     public Object[][] pictureProvider() {
+        Path filePicture = Paths.get("src", "test", "resources", "image.png").toAbsolutePath();
         return new Object[][]{
-                {Paths.get("D:\\New folder\\training-auto\\src\\test\\resources\\image.png")}
+                {filePicture}
 
         };
     }

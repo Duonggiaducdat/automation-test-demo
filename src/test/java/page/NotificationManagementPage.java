@@ -180,13 +180,9 @@ public class NotificationManagementPage extends BasePage {
         clickElement(element);
     }
 
-    public boolean checkSearch(String text) {
+    public void checkSearch(String text) {
         sendKeysElement(txtSearch, text);
         waitForPageLoad();
-        if (getElements(tblNotiLists).size() > 2) {
-            return true;
-        }
-        return false;
     }
 
 

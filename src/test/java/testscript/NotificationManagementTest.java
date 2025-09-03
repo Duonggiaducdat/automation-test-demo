@@ -57,18 +57,8 @@ public class NotificationManagementTest extends BaseTest {
         notificationManagementPage.clickAddNoti();
         addNotificationPage.clickNotiType();
         String notiType = addNotificationPage.getNotiType(type);
-        List<String> types = Arrays.asList(
-                "Bản cập nhật mới",
-                "Tính năng mới",
-                "Bảo trì hệ thống",
-                "Khảo sát"
-        );
         String title = addNotificationPage.getTitle();
-        if (types.contains(notiType)) {
-            Assert.assertEquals(title, notiType);
-        } else {
-            Assert.assertTrue(title.isEmpty());
-        }
+        Assert.assertTrue(addNotificationPage.isNotificationTypeValid(notiType, title));
         Assert.assertEquals(addNotificationPage.getTextNotiType(), notiType);
     }
 
@@ -123,7 +113,7 @@ public class NotificationManagementTest extends BaseTest {
         addNotificationPage.clickLink();
         addNotificationPage.randomLink();
         String link = addNotificationPage.getLink();
-        addNotificationPage.setNameButton();
+        addNotificationPage.setNameButton("Check button Name");
         Assert.assertTrue(addNotificationPage.checkBtnInPreview());
         Assert.assertEquals(link, addNotificationPage.checkRedirectAsButton());
 
@@ -171,7 +161,6 @@ public class NotificationManagementTest extends BaseTest {
         typeName = addNotificationPage.getTextNotiType();
         titleSchedule = addNotificationPage.getTitle();
         contentName = addNotificationPage.getContent();
-        srcImage = addNotificationPage.getImage();
         staff = addNotificationPage.getStaff();
         addNotificationPage.clickSetNotification();
         addNotificationPage.setDate();
@@ -190,7 +179,6 @@ public class NotificationManagementTest extends BaseTest {
         Assert.assertEquals(notificationDetailPage.getValueCreateDate(), createDate);
         Assert.assertEquals(notificationDetailPage.getValueCreator(), creator);
         Assert.assertEquals(notificationDetailPage.getValueSendDate(), sendDate);
-
     }
 
     @Test(dataProvider = "typeProvider", dataProviderClass = NotificationData.class) // TC_14 (Send Now)
@@ -207,7 +195,6 @@ public class NotificationManagementTest extends BaseTest {
         typeName = addNotificationPage.getTextNotiType();
         titleName = addNotificationPage.getTitle();
         contentName = addNotificationPage.getContent();
-        srcImage = addNotificationPage.getImage();
         addNotificationPage.clickFile();
         addNotificationPage.clickNotiRecipient("Nhân viên");
         addNotificationPage.recipientChoice(Arrays.asList("kietht5@fpt.com"));
@@ -241,7 +228,7 @@ public class NotificationManagementTest extends BaseTest {
         addNotificationPage.clickNotiRecipient("Nhân viên");
         addNotificationPage.recipientChoice(Arrays.asList("kietht5@fpt.com"));
         addNotificationPage.clickFile();
-        addNotificationPage.setNameButton();
+        addNotificationPage.setNameButton("Check button Name");
         Assert.assertTrue(addNotificationPage.checkBtnInPreview());
         Assert.assertEquals(addNotificationPage.getTitlePreview(), title);
         Assert.assertEquals(addNotificationPage.getContentInPreview(), contentName);
@@ -314,7 +301,6 @@ public class NotificationManagementTest extends BaseTest {
         Assert.assertEquals(titleTemplate, title);
         titleTemplate = addNotificationPage.setTitle();
         contentName = addNotificationPage.getContent();
-        srcImage = addNotificationPage.getImage();
         Assert.assertEquals(typeName, type);
         Assert.assertEquals(contentName, content);
         addNotificationPage.clickFile();
@@ -322,6 +308,7 @@ public class NotificationManagementTest extends BaseTest {
         addNotificationPage.recipientChoice(Arrays.asList("kietht5@fpt.com"));
         staff = addNotificationPage.getStaff();
         addNotificationPage.clickSendNow();
+        System.out.println(titleTemplate);
     }
 
     @Test(dataProvider = "templateProvider", dataProviderClass = NotificationData.class) // TC_27
