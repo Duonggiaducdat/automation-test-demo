@@ -190,7 +190,7 @@ public class AddNotificationPage extends BasePage {
         return getElement(txtTitle).getAttribute("value");
     }
     public String verifyTitleField(){
-        checkError(txtTitle);
+        checkError(txtTitle,"Abc");
         return getText(errorTitle);
     }
     public String setTitle(){
@@ -198,6 +198,15 @@ public class AddNotificationPage extends BasePage {
         clearText(txtTitle);
         sendKeysElement(txtTitle,"Test Title " + UUID.randomUUID().toString().substring(0, 4));
         return getElement(txtTitle).getAttribute("value");
+    }
+    public void test() throws InterruptedException {
+        clickElement(btnAddButton);
+        moveAsJavascript(btnSetNotification);
+        Thread.sleep(5000);
+        getElement(txtTitle).sendKeys("asdsad");
+        clickElement(txtTitle);
+        getElement(txtTitle).clear();
+        Thread.sleep(5000);
     }
     public void setContent(String input){
         clearText(txtContent);
@@ -232,7 +241,7 @@ public class AddNotificationPage extends BasePage {
         clickElement(btnAddButton);
     }
     public String verifyLinkField(){
-        checkError(txtLink);
+        checkError(txtLink,"abc");
         return getText(errorLink);
     }
 
@@ -269,9 +278,10 @@ public class AddNotificationPage extends BasePage {
         return getElement(txtLink).getAttribute("value");
     }
     public String verifyNameButtonField(){
-        checkError(txtNameButton);
+        checkError(txtNameButton,"abc");
         return getText(errorNameButton);
     }
+
     public void clickNameButton(){
         clickElement(txtNameButton);
     }

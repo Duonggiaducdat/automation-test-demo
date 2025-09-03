@@ -81,8 +81,8 @@ public class BasePage {
         actions.moveToElement(element).click().perform();
         return element;
     }
-    public void checkError(By locator){
-        sendKeysElement(locator,"abc");
+    public void checkError(By locator, String text){
+        sendKeysElement(locator,text);
         getElement(locator).sendKeys(Keys.CONTROL,"a");
         getElement(locator).sendKeys(Keys.DELETE);
         clickElement(locator);
