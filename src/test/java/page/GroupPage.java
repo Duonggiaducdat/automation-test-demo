@@ -16,6 +16,7 @@ import java.util.UUID;
 
 public class GroupPage extends BasePage {
 
+    private By chatbox = By.xpath("//iframe[@src='https://hrai-dev.fstats.ai/ai-agent/sdk/bubble']/parent::div/parent::div");
     private By createGroup = By.id("btn__add___3hQBn");
     private By inputGroupName = By.id("modal_name");
     private By describe = By.id("modal_description");
@@ -58,7 +59,7 @@ public class GroupPage extends BasePage {
     }
     public boolean checkNameGroup(String nameInTable){
         waitForPageLoad();
-        moveChatBox();
+        moveToCenter(chatbox);
         while (true){
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(1));
             List<WebElement> groupCells = driver.findElements(By.xpath(String.format("//a[text()='%s']", nameInTable)));
@@ -79,7 +80,7 @@ public class GroupPage extends BasePage {
         clickElement(createGroup);
     }
     public void deleteGroup(String name) throws InterruptedException {
-        moveChatBox();
+        moveToCenter(chatbox);
         boolean found = true;
         while (found){
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(1));
@@ -94,7 +95,7 @@ public class GroupPage extends BasePage {
                 clickElement(confirmDelete);
                 driver.navigate().refresh();
                 waitForPageLoad();
-                moveChatBox();
+                moveToCenter(chatbox);
             }
             if(getElement(nextPage).isEnabled()){
                 clickElement(nextPage);

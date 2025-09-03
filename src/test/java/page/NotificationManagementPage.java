@@ -10,6 +10,7 @@ public class NotificationManagementPage extends BasePage {
     public NotificationManagementPage(WebDriver driver) {
         super(driver);
     }
+    private By chatbox = By.xpath("//iframe[@src='https://hrai-dev.fstats.ai/ai-agent/sdk/bubble']/parent::div/parent::div");
     private By btnAddNoti = By.xpath("//span[text()='Thêm thông báo']");
     private By txtSearch = By.xpath("//input[@placeholder='Tìm kiếm']");
     private By tblNotiLists = By.xpath("//tbody[@class='ant-table-tbody']/tr");
@@ -114,13 +115,13 @@ public class NotificationManagementPage extends BasePage {
         clickElement(btnDelete);
     }
     public void clickOptionPage(){
-        moveChatBox();
+        moveToCenter(chatbox);
         clickElement(btnOptionPage);
     }
     public boolean verifySearchResultsAllPages(String keyword) throws InterruptedException {
         String lowerKeyword = keyword.toLowerCase();
         Thread.sleep(2000);
-        moveChatBox();
+        moveToCenter(chatbox);
 
         while (true) {
             List<WebElement> rows = driver.findElements(tableRows);
@@ -177,7 +178,7 @@ public class NotificationManagementPage extends BasePage {
             clickElement(element);
         }
         clickElement(btnApply);
-        moveChatBox();
+        moveToCenter(chatbox);
         while (true) {
             List<WebElement> rows = driver.findElements(tableRows);
             if (rows.isEmpty()) {

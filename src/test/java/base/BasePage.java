@@ -12,7 +12,6 @@ public class BasePage {
     protected WebDriver driver;
     protected WebDriverWait wait;
     protected Actions actions;
-    private By chatbox = By.xpath("//iframe[@src='https://hrai-dev.fstats.ai/ai-agent/sdk/bubble']/parent::div/parent::div");
     public BasePage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(60));
@@ -68,8 +67,8 @@ public class BasePage {
     public WebElement getElement(By locator) {
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
-    public void moveChatBox() {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].style.left = 'calc(50% - 80px)';",getElement(chatbox));
+    public void moveToCenter(By locator) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].style.left = 'calc(50% - 80px)';",locator);
     }
     public WebElement clickRandomElement(List<WebElement> elements) {
         if (elements.isEmpty()) {
