@@ -18,7 +18,7 @@ public class HomePage extends BasePage {
     private By btnAdmin = By.id("switch");
     private By menuSystemConfig = By.xpath("//li[@title='Cấu hình hệ thống']");
     private By btnNotification = By.xpath("//span[text()='Quản lý thông báo']");
-    private By btnAddNoti= By.xpath("//span[text()='Thêm thông báo']");
+    private By btnAddNoti = By.xpath("//span[text()='Thêm thông báo']");
     private By btnBell = By.xpath("//span[@class='ant-badge']");
     private By btnClose = By.xpath("//button[@aria-label='Close']");
     private By lblTitlePopup = By.xpath("//div[@class='title___Lrw8U']");
@@ -32,43 +32,54 @@ public class HomePage extends BasePage {
     public void clickIconCustomer() {
         clickElement(iconCustomer);
     }
-    public boolean checkHidePopup(){
+
+    public boolean checkHidePopup() {
         waitForPageLoad();
-        if (getElements(popup).isEmpty()){
+        if (getElements(popup).isEmpty()) {
             return true;
         }
         return false;
     }
-    public String getTitlePopup(){
+
+    public String getTitlePopup() {
         return getElement(lblTitlePopup).getText();
     }
-    public String getcontentPopup(){
+
+    public String getcontentPopup() {
         return getElement(lblcontentPopup).getText();
     }
-    public void clickClose(){
+
+    public void clickClose() {
         clickElement(btnClose);
     }
-    public void clickNoti(String title){
-        By locator = By.xpath(String.format("//p[text()='%s']",title));
+
+    public void clickNoti(String title) {
+        By locator = By.xpath(String.format("//p[text()='%s']", title));
         clickElement(locator);
     }
-    public void clickBell(){
+
+    public void clickBell() {
         clickElement(btnBell);
     }
-    public void clickGroup(){
+
+    public void clickGroup() {
         clickElement(group);
 
     }
-    public  void clickCustomer() {
-                clickElement(customer);
+
+    public void clickCustomer() {
+        clickElement(customer);
     }
-    public void clickMenuAdmin(){
+
+    public void clickMenuAdmin() {
         clickElement(btnAdmin);
     }
-    public void clickSystemConfig(){
+
+    public void clickSystemConfig() {
         clickElement(menuSystemConfig);
     }
-    public void clickNotification(){
+
+    public void clickNotification() {
         clickElement(btnNotification);
     }
 }

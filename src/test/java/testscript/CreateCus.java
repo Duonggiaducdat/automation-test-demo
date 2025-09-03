@@ -1,4 +1,5 @@
 package testscript;
+
 import base.BaseTest;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -8,6 +9,7 @@ import page.CustomerPage;
 import page.GroupPage;
 import page.HomePage;
 import page.LoginPage;
+
 import java.io.IOException;
 import java.time.Duration;
 
@@ -19,7 +21,7 @@ public class CreateCus extends BaseTest {
 
     @BeforeMethod
     @Parameters({"username", "password"})
-    public void setUplogin(@Optional("qc.kietht5") String username,@Optional("1") String password) {
+    public void setUplogin(@Optional("qc.kietht5") String username, @Optional("1") String password) {
         loginPage = new LoginPage(getDriver());
         groupPage = new GroupPage(getDriver());
         customerPage = new CustomerPage(getDriver());
@@ -39,20 +41,21 @@ public class CreateCus extends BaseTest {
         customerPage.getPhone();
         customerPage.enterMail();
         customerPage.openDate();
-        customerPage.selectDate(year,month,day);
+        customerPage.selectDate(year, month, day);
         customerPage.selectGender(gender);
         customerPage.selectGroup(group);
         customerPage.enterNote(Note);
         customerPage.clickSave();
-        Assert.assertEquals(customerPage.checkNoti(),"Tạo khách hàng thành công!");
+        Assert.assertEquals(customerPage.checkNoti(), "Tạo khách hàng thành công!");
         Assert.assertTrue(customerPage.checkName(Name));
 
     }
+
     @Test(priority = 2, dataProvider = "phoneData", dataProviderClass = provider.CustomerData.class)
     public void searchPhone(String phone) {
         homePage.clickIconCustomer();
         homePage.clickCustomer();
-        Assert.assertTrue(customerPage.checkSearch(phone),"Không tìm thấy số điện thoại");
+        Assert.assertTrue(customerPage.checkSearch(phone), "Không tìm thấy số điện thoại");
     }
 
     @Test(priority = 3)
@@ -64,14 +67,14 @@ public class CreateCus extends BaseTest {
         groupPage.setDescribe();
         groupPage.clickRandomColorGroup();
         groupPage.clickConfirmCreateGroup();
-        String b= groupPage.getTextNotification();
+        String b = groupPage.getTextNotification();
         getDriver().navigate().refresh();
         Assert.assertEquals(b, "Thêm nhóm thành công");
         Assert.assertTrue(groupPage.checkNameGroup(a));
     }
 
     @Test(priority = 4)
-    public void deleteGroup() throws InterruptedException{
+    public void deleteGroup() throws InterruptedException {
         homePage.clickIconCustomer();
         homePage.clickGroup();
         groupPage.deleteGroup("Group");

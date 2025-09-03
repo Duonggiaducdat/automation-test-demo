@@ -1,4 +1,5 @@
 package provider;
+
 import org.testng.annotations.DataProvider;
 
 import java.io.File;
@@ -9,47 +10,53 @@ public class NotificationData {
 
     @DataProvider(name = "templateProvider")
     public Object[][] notiTemplates() {
-        return new Object[][] {
-                {"Bản cập nhật mới","SOP có bản cập nhật mới!","Ứng dụng SOP đã có phiên bản mới. Để trải nghiệm vui lòng cập nhật.\nBản cập nhật này bao gồm:  \nBổ sung thư mục câu trả lời mẫu\nTối ưu & bổ sung một số chỉ số trên báo cáo chat, báo cáo KHTN\nCải thiện tốc độ load trang"}
+        return new Object[][]{
+                {"Bản cập nhật mới", "SOP có bản cập nhật mới!", "Ứng dụng SOP đã có phiên bản mới. Để trải nghiệm vui lòng cập nhật.\nBản cập nhật này bao gồm:  \nBổ sung thư mục câu trả lời mẫu\nTối ưu & bổ sung một số chỉ số trên báo cáo chat, báo cáo KHTN\nCải thiện tốc độ load trang"}
         };
     }
+
     @DataProvider(name = "typeProvider")
     public Object[][] notiTypes() {
-        return new Object[][] {
+        return new Object[][]{
                 {"Bản cập nhật mới"}
         };
     }
+
     @DataProvider(name = "videoProvider")
     public Object[][] videoProvider() {
-        return new Object[][] {
-                { Paths.get("D:\\New folder\\training-auto\\src\\test\\resources\\abc.mp4") }
+        return new Object[][]{
+                {Paths.get("D:\\New folder\\training-auto\\src\\test\\resources\\abc.mp4")}
 
         };
     }
+
     @DataProvider(name = "pictureProvider")
     public Object[][] pictureProvider() {
-        return new Object[][] {
-                { Paths.get("D:\\New folder\\training-auto\\src\\test\\resources\\image.png") }
+        return new Object[][]{
+                {Paths.get("D:\\New folder\\training-auto\\src\\test\\resources\\image.png")}
 
         };
     }
+
     @DataProvider(name = "recipientProvider")
     public Object[][] recipientProvider() {
-        return new Object[][] {
-                {"Nhân viên", new String[]{"kietht5@fpt.com","nguyenttt17@fpt.com"} }
+        return new Object[][]{
+                {"Nhân viên", new String[]{"kietht5@fpt.com", "nguyenttt17@fpt.com"}}
         };
     }
+
     @DataProvider(name = "searchProvider")
     public Object[][] searchProvider() {
-        return new Object[][] {
+        return new Object[][]{
                 {"Nguy"}
         };
     }
+
     @DataProvider(name = "fillStatusProvider")
     public Object[][] fillStatusProvider() {
-        return new Object[][] {
+        return new Object[][]{
                 {"Đặt lịch"},
-                { new String[]{"Đặt lịch","Lưu nháp"} }
+                {new String[]{"Đặt lịch", "Lưu nháp"}}
         };
     }
 }

@@ -13,6 +13,7 @@ public class NotificationDetailPage extends BasePage {
     public NotificationDetailPage(WebDriver driver) {
         super(driver);
     }
+
     private By lblStatus = By.xpath("//div[text()='Trạng thái']");
     private By valueStatus = By.xpath("//div[@class='text___2bAVv']");
     private By valueNotiType = By.xpath("//div[text()='Loại thông báo']//parent::div/div[@class='value___3d5PV']");
@@ -26,31 +27,41 @@ public class NotificationDetailPage extends BasePage {
     private By lblEditDate = By.xpath("//div[text()='Ngày sửa']");
     private By lblFixer = By.xpath("//div[text()='Người sửa']");
     private By valueSendDate = By.xpath("//div[text()='Ngày gửi']//parent::div/div[@class='value___3d5PV']");
-    private By srcImage = By.xpath("//img[@class='file_image___2A84Q']");
+    private By srcImage = By.xpath("//div[@class='media___15MIe']//img");
 
 
-    public String getValueStatus(){
+    public String getValueStatus() {
         return getElement(valueStatus).getText();
     }
-    public String getSrcImage(){
-        return getElement(srcImage).getAttribute("src");
+
+    public boolean checkSrcImageInDetail() {
+        if (getElements(srcImage).isEmpty()) {
+            return false;
+        }
+        return true;
     }
-    public String getValueContent(){
+
+    public String getValueContent() {
         return getElement(valueContent).getText();
     }
-    public String getValueNotiType(){
+
+    public String getValueNotiType() {
         return getElement(valueNotiType).getText();
     }
-    public String getValueSendDate(){
+
+    public String getValueSendDate() {
         return getElement(valueSendDate).getText();
     }
-    public String getValueTitle(){
+
+    public String getValueTitle() {
         return getElement(valueTitle).getText();
     }
-    public String getValueCreator(){
+
+    public String getValueCreator() {
         return getElement(valueCreator).getText();
     }
-    public String getValueCreateDate(){
+
+    public String getValueCreateDate() {
         return getElement(valueCreateDate).getText();
     }
 }

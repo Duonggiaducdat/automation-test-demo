@@ -13,15 +13,16 @@ import java.time.Duration;
 public class LoginPage extends BasePage {
 
     private By userName = By.id("basic_username");
-    private By passWord =By.id("basic_password");
+    private By passWord = By.id("basic_password");
     private By btnLogin = By.xpath("//span[text()='Login']");
+
     public LoginPage(WebDriver driver) {
         super(driver);
     }
 
-    public void login(String username,String password){
-        sendKeysElement(userName,username);
-        sendKeysElement(passWord,password);
+    public void login(String username, String password) {
+        sendKeysElement(userName, username);
+        sendKeysElement(passWord, password);
         clickElement(btnLogin);
     }
 

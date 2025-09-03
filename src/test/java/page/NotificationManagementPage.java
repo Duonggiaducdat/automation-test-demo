@@ -6,10 +6,12 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 import java.util.List;
+
 public class NotificationManagementPage extends BasePage {
     public NotificationManagementPage(WebDriver driver) {
         super(driver);
     }
+
     private By chatbox = By.xpath("//iframe[@src='https://hrai-dev.fstats.ai/ai-agent/sdk/bubble']/parent::div/parent::div");
     private By btnAddNoti = By.xpath("//span[text()='Thêm thông báo']");
     private By txtSearch = By.xpath("//input[@placeholder='Tìm kiếm']");
@@ -38,86 +40,101 @@ public class NotificationManagementPage extends BasePage {
     private By btnCreateCopy = By.xpath("//span[text()='Tạo một bản sao']");
 
 
-
-    public String getNotiMessage(){
+    public String getNotiMessage() {
         waitForLocator(noticeMessage);
         waitForPageLoad();
         return getElement(noticeMessage).getText();
     }
-    public void clickCreateCopy(){
+
+    public void clickCreateCopy() {
         clickElement(btnCreateCopy);
     }
-    public String getMaxLengthTitlePopupCopy(){
-        return getAttributeValue(txtTitlePopup,"maxlength");
+
+    public String getMaxLengthTitlePopupCopy() {
+        return getAttributeValue(txtTitlePopup, "maxlength");
     }
-    public String getTitlePopupCopy(){
+
+    public String getTitlePopupCopy() {
         return getElement(txtTitlePopup).getAttribute("value");
     }
-    public void clickCopy(){
+
+    public void clickCopy() {
         clickElement(btnCopy);
     }
-    public void clickDeleteInPopup(){
+
+    public void clickDeleteInPopup() {
         clickElement(btnDeleteInPopup);
     }
-    public String getTitlePopup(){
+
+    public String getTitlePopup() {
         return getText(lblTitlePopup);
     }
-    public String getcontentPopup(){
+
+    public String getcontentPopup() {
         return getText(lblcontentPopup);
     }
-    public String getCreateDate(String title){
+
+    public String getCreateDate(String title) {
         By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr/td[6]", title));
         return getElement(locator).getText();
 
     }
-    public String getSendDate(String title){
+
+    public String getSendDate(String title) {
         By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr/td[10]", title));
         return getElement(locator).getText();
 
     }
-    public String getCreator(String title){
+
+    public String getCreator(String title) {
         By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr/td[7]", title));
         return getElement(locator).getText();
 
     }
 
-    public boolean checkHide(String title){
+    public boolean checkHide(String title) {
         By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr//button", title));
         List<WebElement> element = driver.findElements(locator);
-        if(element.isEmpty()){
-            return true;
-        }
-        return false;
-    }
-    public void clickEdit(){
-        clickElement(btnEdit);
-    }
-    public boolean checkHideBtnDelete(){
-        List<WebElement> element = driver.findElements(btnDelete);
-        if(element.isEmpty()){
+        if (element.isEmpty()) {
             return true;
         }
         return false;
     }
 
-    public void clickIconMore(String title){
-        By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr//button",title));
-        clickElement(locator);
+    public void clickEdit() {
+        clickElement(btnEdit);
     }
-    public boolean checkStatusByTitle(String title){
-        By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr//div[@class='text___1pEXz']",title));
-        if((getElement(locator).getText()).equals("Lưu nháp")){
+
+    public boolean checkHideBtnDelete() {
+        List<WebElement> element = driver.findElements(btnDelete);
+        if (element.isEmpty()) {
             return true;
         }
         return false;
     }
-    public void clickDelete(){
+
+    public void clickIconMore(String title) {
+        By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr//button", title));
+        clickElement(locator);
+    }
+
+    public boolean checkStatusByTitle(String title) {
+        By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr//div[@class='text___1pEXz']", title));
+        if ((getElement(locator).getText()).equals("Lưu nháp")) {
+            return true;
+        }
+        return false;
+    }
+
+    public void clickDelete() {
         clickElement(btnDelete);
     }
-    public void clickOptionPage(){
+
+    public void clickOptionPage() {
         moveToCenter(chatbox);
         clickElement(btnOptionPage);
     }
+
     public boolean verifySearchResultsAllPages(String keyword) throws InterruptedException {
         String lowerKeyword = keyword.toLowerCase();
         Thread.sleep(2000);
@@ -134,7 +151,7 @@ public class NotificationManagementPage extends BasePage {
 
                 String creatorText = creator.getText().toLowerCase();
                 String titleText = title.getText().toLowerCase();
-                if (!(creatorText.contains(lowerKeyword)||titleText.contains(lowerKeyword))) {
+                if (!(creatorText.contains(lowerKeyword) || titleText.contains(lowerKeyword))) {
                     return false;
                 }
             }
@@ -148,33 +165,36 @@ public class NotificationManagementPage extends BasePage {
         return true;
     }
 
-    public void clickAddNoti(){
+    public void clickAddNoti() {
         clickElement(btnAddNoti);
     }
 
-    public void clickSelect(){
+    public void clickSelect() {
         clickElement(btnSelect);
     }
-    public void clickStatus(){
+
+    public void clickStatus() {
         clickElement(btnStatus);
     }
-    public void clickDetail(String title){
-        By element = By.xpath(String.format("//p[text()='%s']",title));
+
+    public void clickDetail(String title) {
+        By element = By.xpath(String.format("//p[text()='%s']", title));
         clickElement(element);
     }
-    public boolean checkSearch(String text){
-        sendKeysElement(txtSearch,text);
+
+    public boolean checkSearch(String text) {
+        sendKeysElement(txtSearch, text);
         waitForPageLoad();
-        if(getElements(tblNotiLists).size() > 2){
+        if (getElements(tblNotiLists).size() > 2) {
             return true;
         }
         return false;
     }
 
 
-    public Boolean verifyStatusChose(List<String> statuses){
-        for (String status : statuses){
-            By element = By.xpath(String.format("//label[@class='ant-checkbox-wrapper']//span[text()='%s']",status));
+    public Boolean verifyStatusChose(List<String> statuses) {
+        for (String status : statuses) {
+            By element = By.xpath(String.format("//label[@class='ant-checkbox-wrapper']//span[text()='%s']", status));
             clickElement(element);
         }
         clickElement(btnApply);
@@ -185,7 +205,7 @@ public class NotificationManagementPage extends BasePage {
                 return true;
             }
             for (WebElement row : rows) {
-                WebElement status= row.findElement(colStatus);
+                WebElement status = row.findElement(colStatus);
                 String statusText = status.getText();
                 if (!statuses.contains(statusText)) {
                     return false;
@@ -201,13 +221,15 @@ public class NotificationManagementPage extends BasePage {
         }
         return true;
     }
-    public boolean verifyDefaultList(){
+
+    public boolean verifyDefaultList() {
         List<WebElement> rows = driver.findElements(tableRows);
-        if(rows.size()<=10){
+        if (rows.size() <= 10) {
             return true;
         }
         return false;
     }
+
     public boolean verifyPagination(int rowPerPage) {
         By option = By.xpath(String.format("//div[text()='%s kết quả/ trang']", rowPerPage));
         clickElement(option);
