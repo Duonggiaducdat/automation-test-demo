@@ -52,9 +52,11 @@ public class BasePage {
 
     public void clearText(By locator) {
         WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
-        actions.moveToElement(element).click().perform();
-        getElement(locator).sendKeys(Keys.CONTROL, "a");
-        getElement(locator).sendKeys(Keys.DELETE);
+        if ((element.getAttribute("value")) != null) {
+            actions.moveToElement(element).click().perform();
+            getElement(locator).sendKeys(Keys.CONTROL, "a");
+            getElement(locator).sendKeys(Keys.DELETE);
+        }
     }
 
     public void waitForLocator(By locator) {

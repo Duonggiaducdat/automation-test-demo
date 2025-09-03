@@ -129,7 +129,7 @@ public class AddNotificationPage extends BasePage {
     public String getcontentPopup() {
         waitForLocator(popup);
         waitForPageLoad();
-        return getElement(lblcontentPopup).getText();
+        return getText(lblcontentPopup);
     }
 
     private By getNotiRecipientLocator(String value) {
