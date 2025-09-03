@@ -48,7 +48,7 @@ public class NotificationManagementPage extends BasePage {
         clickElement(btnCreateCopy);
     }
     public String getMaxLengthTitlePopupCopy(){
-        return getMaxLength(txtTitlePopup);
+        return getAttributeValue(txtTitlePopup,"maxlength");
     }
     public String getTitlePopupCopy(){
         return getElement(txtTitlePopup).getAttribute("value");

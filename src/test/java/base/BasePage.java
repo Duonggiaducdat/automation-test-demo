@@ -87,8 +87,8 @@ public class BasePage {
         getElement(locator).sendKeys(Keys.DELETE);
         clickElement(locator);
     }
-    public String getMaxLength(By locator){
-        return getElement(locator).getAttribute("maxlength");
+    public String getAttributeValue(By locator, String attributeName){
+        return getElement(locator).getAttribute("attributeName");
     }
     public String checkRedirectNewTab(By locator){
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(false);", getElement(locator));

@@ -217,7 +217,7 @@ public class AddNotificationPage extends BasePage {
     }
 
     public String getMaxLengthTitle(){
-        return getMaxLength(txtTitle);
+        return getAttributeValue(txtTitle,"maxlength");
     }
     public String getMaxLengthNameButton(){
        return getElement(txtNameButton).getAttribute("maxlength");
