@@ -21,12 +21,18 @@ public class BasePage {
 
     public void clickElement(By locator) {
         WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
-        try {
-            actions.moveToElement(element).click().perform();
-        } catch (Exception e) {
-            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
-        }
+        element.click();
     }
+    public void clickWithActions(By locator){
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+        actions.moveToElement(element).click().perform();
+    }
+    public void clickWithJS(By locator){
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+    }
+
+
     public void moveAsJavascript(By locator){
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(false);", getElement(locator));
     }
