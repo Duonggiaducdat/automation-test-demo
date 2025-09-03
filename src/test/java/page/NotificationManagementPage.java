@@ -4,7 +4,6 @@ import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-
 import java.util.List;
 
 public class NotificationManagementPage extends BasePage {
@@ -30,20 +29,20 @@ public class NotificationManagementPage extends BasePage {
     private By btnDelete = By.xpath("//span[text()='Xóa']");
     private By btnEdit = By.xpath("//div[@class='ant-popover ant-popover-placement-bottomRight ']//span[text()='Chỉnh sửa']");
     private By btnDeleteInPopup = By.xpath("   //div[@role='dialog']//span[text()='Xóa']");
-
     private By lblTitlePopup = By.xpath("//div[@class='title___2rEa-']");
     private By lblcontentPopup = By.xpath("//p[@class='desc___1mTx9']");
     private By noticeMessage = By.xpath("//div[@class='ant-notification-notice-message']");
-
     private By btnCopy = By.xpath("//span[text()='Sao chép']");
     private By txtTitlePopup = By.xpath("//input[@placeholder='Nhập tiêu đề cho bản sao']");
     private By btnCreateCopy = By.xpath("//span[text()='Tạo một bản sao']");
-
+    private static final String createDate = "//p[text()='%s']//ancestor::tr/td[6]";
+    private static final String sendDate = "//p[text()='%s']//ancestor::tr/td[10]";
+    private static final String creator = "//p[text()='%s']//ancestor::tr/td[7]";
 
     public String getNotiMessage() {
         waitForLocator(noticeMessage);
         waitForPageLoad();
-        return getElement(noticeMessage).getText();
+        return getText(noticeMessage);
     }
 
     public void clickCreateCopy() {
@@ -55,7 +54,7 @@ public class NotificationManagementPage extends BasePage {
     }
 
     public String getTitlePopupCopy() {
-        return getElement(txtTitlePopup).getAttribute("value");
+        return getAttributeValue(txtTitlePopup, "value");
     }
 
     public void clickCopy() {
@@ -75,20 +74,19 @@ public class NotificationManagementPage extends BasePage {
     }
 
     public String getCreateDate(String title) {
-        By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr/td[6]", title));
-        return getElement(locator).getText();
-
+        By locator = formatLocator(createDate, title);
+        return getText(locator);
     }
 
     public String getSendDate(String title) {
-        By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr/td[10]", title));
-        return getElement(locator).getText();
+        By locator = formatLocator(sendDate, title);
+        return getText(locator);
 
     }
 
     public String getCreator(String title) {
-        By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr/td[7]", title));
-        return getElement(locator).getText();
+        By locator = formatLocator(creator, title);
+        return getText(locator);
 
     }
 

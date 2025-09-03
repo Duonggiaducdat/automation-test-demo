@@ -1,7 +1,6 @@
 package testscript;
 
 import base.BaseTest;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WindowType;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -25,9 +24,9 @@ public class NotificationManagementTest extends BaseTest {
     NotificationManagementPage notificationManagementPage;
     NotificationDetailPage notificationDetailPage;
     private static String draftTitle;
-    private static String title;
+    private static String titleSchedule;
     private static String notiList;
-    private static String titleName;
+    private static String titleName, titleTemplate;
     private static String contentName;
     private static String srcImage;
     private static String staff;
@@ -73,8 +72,8 @@ public class NotificationManagementTest extends BaseTest {
         Assert.assertEquals(addNotificationPage.getTextNotiType(), notiType);
     }
 
-    @Test // TC_02
-    public void verifyInputTitle() {
+    @Test(dataProvider = "pictureProvider", dataProviderClass = NotificationData.class) // TC_02
+    public void verifyInputTitle(Path path) {
         notificationManagementPage.clickAddNoti();
         Assert.assertEquals(addNotificationPage.getMaxLengthTitle(), "150", "Validate sai request");
         Assert.assertEquals(addNotificationPage.verifyTitleField(), "Tiêu đề không được để trống");
@@ -84,20 +83,20 @@ public class NotificationManagementTest extends BaseTest {
         Assert.assertEquals(title, titlePreview);
         addNotificationPage.clickNotiType();
         addNotificationPage.getNotiType("Thông báo ảnh");
-        addNotificationPage.setTitle();
-        Assert.assertTrue(addNotificationPage.getTitlePreview().isEmpty());
+        addNotificationPage.addPicture(path.toString());
+        Assert.assertTrue(addNotificationPage.verifyTitleInPreview());
     }
 
     @Test(dataProvider = "videoProvider", dataProviderClass = NotificationData.class) // TC_05
     public void verifyUploadVideoSuccessfully(Path path) {
         notificationManagementPage.clickAddNoti();
+        addNotificationPage.setContent("Day la noi dung");
         addNotificationPage.AddVideo(path.toString());
         Assert.assertTrue(addNotificationPage.checkVideoPreview());
     }
 
     @Test(dataProvider = "pictureProvider", dataProviderClass = NotificationData.class) // TC_06
     public void verifyAddButtonForImageNotification(Path path) {
-        // Expected: Link is required, redirect works, button not shown in preview.
         notificationManagementPage.clickAddNoti();
         addNotificationPage.clickNotiType();
         addNotificationPage.getNotiType("Thông báo ảnh");
@@ -105,14 +104,14 @@ public class NotificationManagementTest extends BaseTest {
         Assert.assertEquals(addNotificationPage.verifyLinkField(), "Link không được để trống");
         addNotificationPage.addPicture(path.toString());
         addNotificationPage.clickLink();
-        String link = addNotificationPage.randomLink();
+        addNotificationPage.randomLink();
+        String link = addNotificationPage.getLink();
         Assert.assertFalse(addNotificationPage.checkBtnInPreview());
         Assert.assertEquals(link, addNotificationPage.checkRedirectAsPicture());
     }
 
     @Test(dataProvider = "typeProvider", dataProviderClass = NotificationData.class) // TC_07
     public void verifyAddButtonForOtherNotification(String type) {
-        // Expected: Button displayed below content/media, redirect works.
         notificationManagementPage.clickAddNoti();
         addNotificationPage.clickNotiType();
         addNotificationPage.getNotiType(type);
@@ -122,7 +121,8 @@ public class NotificationManagementTest extends BaseTest {
         Assert.assertEquals(addNotificationPage.verifyNameButtonField(), "Tên nút không được để trống");
         Assert.assertEquals(addNotificationPage.verifyLinkField(), "Link không được để trống");
         addNotificationPage.clickLink();
-        String link = addNotificationPage.randomLink();
+        addNotificationPage.randomLink();
+        String link = addNotificationPage.getLink();
         addNotificationPage.setNameButton();
         Assert.assertTrue(addNotificationPage.checkBtnInPreview());
         Assert.assertEquals(link, addNotificationPage.checkRedirectAsButton());
@@ -169,7 +169,7 @@ public class NotificationManagementTest extends BaseTest {
         addNotificationPage.clickNotiRecipient("Nhân viên");
         addNotificationPage.recipientChoice(Arrays.asList("kietht5@fpt.com"));
         typeName = addNotificationPage.getTextNotiType();
-        titleName = addNotificationPage.getTitle();
+        titleSchedule = addNotificationPage.getTitle();
         contentName = addNotificationPage.getContent();
         srcImage = addNotificationPage.getImage();
         staff = addNotificationPage.getStaff();
@@ -180,23 +180,21 @@ public class NotificationManagementTest extends BaseTest {
         time = addNotificationPage.getTime();
         addNotificationPage.clickSendNow();
         Assert.assertEquals(notificationManagementPage.getNotiMessage(), "Lên lịch thành công");
-        String createDate = notificationManagementPage.getCreateDate(titleName);
-        String creator = notificationManagementPage.getCreator(titleName);
-        String sendDate = notificationManagementPage.getSendDate(titleName);
-        notificationManagementPage.clickDetail(titleName);
+        String createDate = notificationManagementPage.getCreateDate(titleSchedule);
+        String creator = notificationManagementPage.getCreator(titleSchedule);
+        String sendDate = notificationManagementPage.getSendDate(titleSchedule);
+        notificationManagementPage.clickDetail(titleSchedule);
         Assert.assertEquals(notificationDetailPage.getValueStatus(), "Đặt lịch");
-        Assert.assertEquals(notificationDetailPage.getValueTitle(), titleName);
+        Assert.assertEquals(notificationDetailPage.getValueTitle(), titleSchedule);
         Assert.assertEquals(notificationDetailPage.getValueNotiType(), type);
-//    Assert.assertEquals(notificationDetailPage.getValueContent(),contentName);
         Assert.assertEquals(notificationDetailPage.getValueCreateDate(), createDate);
         Assert.assertEquals(notificationDetailPage.getValueCreator(), creator);
         Assert.assertEquals(notificationDetailPage.getValueSendDate(), sendDate);
-//    Assert.assertEquals(notificationDetailPage.getSrcImage(),srcImage);
+
     }
 
     @Test(dataProvider = "typeProvider", dataProviderClass = NotificationData.class) // TC_14 (Send Now)
     public void sendNotificationImmediately(String type) {
-// Expected: Alert "Notification sent successfully", status Sent.
         notificationManagementPage.clickAddNoti();
         addNotificationPage.clickCancel();
         String urlNotiList = getDriver().getCurrentUrl();
@@ -213,7 +211,6 @@ public class NotificationManagementTest extends BaseTest {
         addNotificationPage.clickFile();
         addNotificationPage.clickNotiRecipient("Nhân viên");
         addNotificationPage.recipientChoice(Arrays.asList("kietht5@fpt.com"));
-//        staff =addNotificationPage.getStaff();
         addNotificationPage.clickSendNow();
         Assert.assertEquals(notificationManagementPage.getNotiMessage(), "Gửi thông báo thành công");
         String createDate = notificationManagementPage.getCreateDate(titleName);
@@ -223,11 +220,9 @@ public class NotificationManagementTest extends BaseTest {
         Assert.assertEquals(notificationDetailPage.getValueStatus(), "Đã gửi");
         Assert.assertEquals(notificationDetailPage.getValueTitle(), titleName);
         Assert.assertEquals(notificationDetailPage.getValueNotiType(), type);
-//        Assert.assertEquals(notificationDetailPage.getValueContent(),contentName);
         Assert.assertEquals(notificationDetailPage.getValueCreateDate(), createDate);
         Assert.assertEquals(notificationDetailPage.getValueCreator(), creator);
         Assert.assertEquals(notificationDetailPage.getValueSendDate(), sendDate);
-//        Assert.assertEquals(notificationDetailPage.getSrcImage(),srcImage);
     }
 
     @Test(dataProvider = "typeProvider", dataProviderClass = NotificationData.class) // TC_15
@@ -280,13 +275,13 @@ public class NotificationManagementTest extends BaseTest {
         Assert.assertTrue(notificationManagementPage.verifyPagination(100));
     }
 
-    @Test(dependsOnMethods = "scheduleNotificationSuccessfully") // TC_20
+    @Test(priority = 2, dependsOnMethods = "scheduleNotificationSuccessfully") // TC_20
     public void editScheduledNotification() {
-        notificationManagementPage.clickIconMore(titleName);
+        notificationManagementPage.clickIconMore(titleSchedule);
         notificationManagementPage.clickEdit();
         addNotificationPage.setTitle();
         addNotificationPage.clickSendNow();
-        Assert.assertEquals(notificationManagementPage.getNotiMessage(), "Đã cập nhật thông báo");
+        Assert.assertEquals(notificationManagementPage.getNotiMessage(), "Đã cập nhật thành công");
     }
 
     @Test(dependsOnMethods = {"saveDraftNotificationSuccessfully"}) // TC_22
@@ -315,9 +310,9 @@ public class NotificationManagementTest extends BaseTest {
         addNotificationPage.clickNotiTypeTemplate(type);
         addNotificationPage.clickNotiTemplate();
         typeName = addNotificationPage.getTextNotiType();
-        titleName = addNotificationPage.getTitle();
-        Assert.assertEquals(titleName, title);
-        titleName = addNotificationPage.setTitle();
+        titleTemplate = addNotificationPage.getTitle();
+        Assert.assertEquals(titleTemplate, title);
+        titleTemplate = addNotificationPage.setTitle();
         contentName = addNotificationPage.getContent();
         srcImage = addNotificationPage.getImage();
         Assert.assertEquals(typeName, type);
@@ -339,18 +334,17 @@ public class NotificationManagementTest extends BaseTest {
         addNotificationPage.clickCancelPopup();
         Assert.assertEquals(addNotificationPage.getTitle(), titleName);
         addNotificationPage.clickNotiTemplate();
-        addNotificationPage.clickNotiTemplate();
         addNotificationPage.clickNotiTypeTemplate(type);
         addNotificationPage.clickContinuePopup();
-        String titleTemplate = addNotificationPage.getTitle();
+        String titleNameTemplate = addNotificationPage.getTitle();
         String contentTemplate = addNotificationPage.getContent();
         Assert.assertEquals(addNotificationPage.getTextNotiType(), type);
-        Assert.assertEquals(titleTemplate, title);
+        Assert.assertEquals(titleNameTemplate, title);
         Assert.assertEquals(contentTemplate, content);
     }
 
     @Test() // TC_28
-    public void viewNotificationDetailsReceiver() throws InterruptedException {
+    public void viewNotificationDetailsReceiver() {
         notificationManagementPage.clickAddNoti();
         addNotificationPage.clickNotiType();
         addNotificationPage.getRandomNotiType();
@@ -373,29 +367,28 @@ public class NotificationManagementTest extends BaseTest {
         Assert.assertEquals(content, homePage.getcontentPopup());
         homePage.clickClose();
         Assert.assertTrue(homePage.checkHidePopup());
-        Thread.sleep(10000);
     }
 
     @Test(dependsOnMethods = {"useNotificationTemplate"}) // TC_29
-    public void cancelCloneNotification() throws InterruptedException {
-        notificationManagementPage.clickIconMore(titleName);
+    public void cancelCloneNotification() {
+        notificationManagementPage.clickIconMore(titleTemplate);
         notificationManagementPage.clickCopy();
-        Assert.assertEquals(notificationManagementPage.getTitlePopupCopy(), "Bản sao của " + titleName);
+        Assert.assertEquals(notificationManagementPage.getTitlePopupCopy(), "Bản sao của " + titleTemplate);
         Assert.assertEquals(notificationManagementPage.getMaxLengthTitlePopupCopy(), "150", "Validate sai request");
         notificationManagementPage.clickCreateCopy();
-        Thread.sleep(3000);
+        Assert.assertEquals(addNotificationPage.getNotiMessage(), "Sao chép thông báo thành công");
         Assert.assertEquals(addNotificationPage.getTextNotiType(), typeName);
-        Assert.assertEquals(addNotificationPage.getTitle(), "Bản sao của " + titleName);
+        Assert.assertEquals(addNotificationPage.getTitle(), "Bản sao của " + titleTemplate);
         Assert.assertEquals(addNotificationPage.getContent(), contentName);
         Assert.assertTrue(addNotificationPage.imageInPreview());
         Assert.assertEquals(addNotificationPage.getStaff(), staff);
         addNotificationPage.clickCancel();
-        Assert.assertTrue(notificationManagementPage.checkStatusByTitle("Bản sao của " + titleName));
+        Assert.assertTrue(notificationManagementPage.checkStatusByTitle("Bản sao của " + titleTemplate));
     }
 
-    @Test(dependsOnMethods = {"scheduleNotificationSuccessfully"}) // TC_31
+    @Test(priority = 1, dependsOnMethods = {"scheduleNotificationSuccessfully"}) // TC_31
     public void clonePendingScheduledNotification() {
-        notificationManagementPage.clickIconMore(titleName);
+        notificationManagementPage.clickIconMore(titleSchedule);
         notificationManagementPage.clickCopy();
         notificationManagementPage.clickCreateCopy();
         Assert.assertEquals(addNotificationPage.getDate(), date);

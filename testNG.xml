@@ -2,14 +2,13 @@
 <suite name="Suite1" verbose="10">  <!--mức độ hiển thị log khi chạy test (0 = ít log, 10 = chi tiết nhất).-->
     <listeners>
         <listener class-name="listener.MyTestListener"></listener>
-        <listener class-name="listener.MyAnnotationTransformer"></listener>
         <listener class-name="listener.MyReporter"></listener>
     </listeners>
-    <test name="Chrome" >
+    <test name="Chrome">
         <parameter name="browser" value="chrome"></parameter>
         <parameter name="username" value="qc.kietht5"/>
         <parameter name="password" value="1"/>
-        <classes >
+        <classes>
             <class name="testscript.NotificationManagementTest">
             </class>
         </classes>

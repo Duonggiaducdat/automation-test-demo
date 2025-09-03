@@ -9,8 +9,6 @@ import page.CustomerPage;
 import page.GroupPage;
 import page.HomePage;
 import page.LoginPage;
-
-import java.io.IOException;
 import java.time.Duration;
 
 public class CreateCus extends BaseTest {

@@ -34,6 +34,8 @@ public class CustomerPage extends BasePage {
     private By dropdownGroupList = By.xpath("//div[@id='group_list']//following::div[@class='rc-virtual-list-holder']");
     private By calendar = By.xpath("//button[@class='ant-picker-year-btn']");
     private By backYear = By.xpath("//button[@class='ant-picker-header-super-prev-btn']");
+    private static final String phoneCell = "//span[contains(text(),'%s')]";
+    private static final String customerCell = "//span[text()='%s']";
 
     public CustomerPage(WebDriver driver) {
         super(driver);
@@ -43,18 +45,14 @@ public class CustomerPage extends BasePage {
         sendKeysElement(txtSearch, phone);
         clickElement(btnSearch);
         waitForPageLoad();
-        List<WebElement> phoneCells = driver.findElements(
-                By.xpath(String.format("//span[contains(text(),'%s')]", phone))
-        );
-
+        List<WebElement> phoneCells = driver.findElements(formatLocator(phoneCell, phone));
         return !phoneCells.isEmpty();
     }
 
     public boolean checkName(String nameInTable) {
         waitForPageLoad();
-        List<WebElement> customerCells = driver.findElements(
-                By.xpath(String.format("//span[text()='%s']", nameInTable))
-        );
+        List<WebElement> customerCells = driver.findElements(formatLocator(customerCell, nameInTable));
+
         return !customerCells.isEmpty();
     }
 

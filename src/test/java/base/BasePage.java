@@ -77,7 +77,7 @@ public class BasePage {
     }
 
     public void moveToCenter(By locator) {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].style.left = 'calc(50% - 80px)';", locator);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].style.left = 'calc(50% - 80px)';", getElement(locator));
     }
 
     public WebElement clickRandomElement(List<WebElement> elements) {
@@ -100,7 +100,11 @@ public class BasePage {
     }
 
     public String getAttributeValue(By locator, String attributeName) {
-        return getElement(locator).getAttribute("attributeName");
+        return getElement(locator).getAttribute(attributeName);
+    }
+
+    public By formatLocator(String locator, String value) {
+        return By.xpath(String.format(locator, value));
     }
 
     public String checkRedirectNewTab(By locator) {

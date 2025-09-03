@@ -34,7 +34,7 @@ public class HomePage extends BasePage {
     }
 
     public boolean checkHidePopup() {
-        waitForPageLoad();
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(popup));
         if (getElements(popup).isEmpty()) {
             return true;
         }
