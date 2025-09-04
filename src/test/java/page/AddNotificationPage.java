@@ -20,36 +20,40 @@ public class AddNotificationPage extends BasePage {
 
     private By ddlNotificationType = By.xpath("//span[@class='ant-select-selection-search']");
     private By ddlNotificationTypeSelected = By.xpath("//span[@class='ant-select-selection-item']");
+    private By ddlContainerScroll = By.xpath("//div[@class='rc-virtual-list-holder-inner']");
     private By ddlNotificationTypeOptions = By.xpath("//div[@class='rc-virtual-list-holder-inner']/child::div");
     private By txtTitle = By.id("title");
     private By msgErrorTitleRequired = By.xpath("//div[contains(text(),'Tiêu đề không được để trống')]");
-    private By lblTitleInPreview = By.xpath("//div[@class='title___Lrw8U']");
+    private By lblTitleInPreview = By.xpath("//div[contains(@class,'preview')]//div[contains(@class,'title')]");
     private By txtContent = By.xpath("//div[@aria-placeholder='Nhập nội dung thông báo ']");
-    private By lblcontentInPreview = By.xpath("//div[@class='content___D8DiB']//div[@class='editor_inner___3lMZ4']");
-    private By lblcontentPopup = By.xpath("//div[@class='ant-modal-confirm-content']");
+    private By lblcontentInPreview = By.xpath("//div[contains(@class,'preview')]//div[contains(@class,'input')]");
+    private By lblcontentPopupTemplate = By.xpath("//div[@class='ant-modal-confirm-content']");
     private By btnAddButton = By.xpath("//span[contains(text(),'Thêm nút')]");
     private By msgErrorButtonNameRequired = By.xpath("//div[contains(text(),'Tên nút không được để trống')]");
     private By msgErrorLinkRequired = By.xpath("//div[contains(text(),'Link không được để trống')]");
-    private By videoInPreview = By.xpath("//div[@class='post-attachment-layout-video___1olxk']");
-    private By btnInPreview = By.xpath("//a[@class='ant-btn ant-btn-primary ant-btn-lg primary___2c5PH']");
+    private By pictureInPreview = By.xpath("//div[contains(@class,'card')]//img");
+    private By videoInPreview = By.xpath("//div[contains(@class,'card')]//video");
+    private By btnInPreview = By.xpath("//div[contains(@class,'ellipsis')]");
     private By inputUploadVideo = By.xpath("//span[text()='Thêm video']/parent::button/preceding-sibling::input");
     private By inputUploadPicture = By.xpath("//span[text()='Thêm ảnh']/parent::button/preceding-sibling::input");
     private By txtLink = By.id("bottom_url");
-    private By pictureInPreview = By.xpath("//div[@class='card___3hDsv']");
-    private By ddlLink = By.xpath("//div[@class='container___5C6f2']/div");
+    //    private By pictureInPreview = By.xpath("//div[@class='card___3hDsv']");
+//    private By ddlLink = By.xpath("//div[@class='container___5C6f2']/div");
+    private By ddlLink = By.xpath("//div[contains(@class,'container')]//div[starts-with(@class,'option') or starts-with(@class,'child')]");
     private By txtNameButton = By.xpath("//input[@placeholder='Nhập tên nút']");
-    private By txtmail = By.xpath("//div[@class='flex___2TM1E']//div[@class='ant-select-selection-overflow']");
+    private By txtEmployeeEmai = By.xpath("//div[contains(@class,'flex')]//div[@class='ant-select-selection-overflow']");//div[@class='flex___2TM1E']//div[@class='ant-select-selection-overflow']
     private By btnSendNow = By.xpath("//div[@class='ant-space-item']//span[text()='Gửi ngay']");
     private By btnDraftSave = By.xpath("//span[text()='Lưu Nháp']");
-    private By btnCancel = By.xpath("//span[text()='Hủy']");
+    private By btnCancelNoti = By.xpath("//span[text()='Hủy']");
     private By btnNotiTemplate = By.xpath("//button[text()='Thông báo mẫu ']");
-    private By ddlTemplate = By.xpath("//div[@class='item___YuVNm']");
+    private By ddlTemplate = By.xpath("//div[contains(@class,'ant-dropdown ant-dropdown-placement-bottomRight ')]//div[contains(@class,'item')]");
+    //div[@class='item___YuVNm']
     private By btnCancelPopup = By.xpath("//div[@class='ant-modal-confirm-btns']//span[text()='Hủy']");
     private By btnContinuePopup = By.xpath("//div[@class='ant-modal-confirm-btns']//span[text()='Tiếp tục']");
-    private By popup = By.xpath("//div[@class='ant-modal-body']");
-    private By image = By.xpath("//img[@class='ant-image-img image___1VrPo']");
-    private By imageInPreview = By.xpath("//div[@class='media___15MIe']//img");
-    private By txtStaff = By.xpath("//span[@class='fanpage_tag_content___Ct7av']");
+    private By confirmUseTemplatePopup = By.xpath("//div[@class='ant-modal-body']");
+    private By imageInCustom = By.xpath("//div[@class='ant-image']//img[contains(@class,'ant-image-img image')]");
+    //    private By imageInPreview = By.xpath("//div[@class='media___15MIe']//img");
+    private By txtStaff = By.xpath("//span[contains(@class,'fanpage_tag_content')]");
     private By btnSetNotification = By.xpath("//span[text()='Đặt lịch']");
     private By txtDate = By.id("date");
     private By txtTime = By.id("time");
@@ -75,22 +79,18 @@ public class AddNotificationPage extends BasePage {
         LocalDate tomorrow = LocalDate.now().plusDays(1);
         String date = tomorrow.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         sendKeysElement(txtDate, date);
-        getElement(txtDate).sendKeys(Keys.ENTER);
-    }
-
-    public String getImageInPreview() {
-        return getAttributeValue(imageInPreview, "src");
+        waitForElementPresent(txtDate).sendKeys(Keys.ENTER);
     }
 
     public boolean imageInPreview() {
-        if (getElements(imageInPreview).isEmpty()) {
+        if (getElements(pictureInPreview).isEmpty()) {
             return false;
         }
         return true;
     }
 
     public String getContentInPreview() {
-        return getElement(lblcontentInPreview).getText();
+        return getText(lblcontentInPreview);
     }
 
     public String getDate() {
@@ -102,7 +102,7 @@ public class AddNotificationPage extends BasePage {
         LocalTime timeNow = LocalTime.now();
         String time = timeNow.format(DateTimeFormatter.ofPattern("HH:mm"));
         sendKeysElement(txtTime, time);
-        getElement(txtTime).sendKeys(Keys.ENTER);
+        waitForElementPresent(txtTime).sendKeys(Keys.ENTER);
     }
 
     public String getTime() {
@@ -118,7 +118,7 @@ public class AddNotificationPage extends BasePage {
     }
 
     public String getImage() {
-        return getAttributeValue(image, "src");
+        return getAttributeValue(imageInCustom, "src");
     }
 
     public void clickContinuePopup() {
@@ -127,13 +127,13 @@ public class AddNotificationPage extends BasePage {
 
 
     public String getcontentPopup() {
-        waitForLocator(popup);
+        waitForLocator(confirmUseTemplatePopup);
         waitForPageLoad();
-        return getText(lblcontentPopup);
+        return getText(lblcontentPopupTemplate);
     }
 
     private By getNotiRecipientLocator(String value) {
-        moveAsJavascript(formatLocator(objectType, value));
+        moveAsJavascriptFalse(formatLocator(objectType, value));
         return formatLocator(objectType, value);
     }
 
@@ -147,13 +147,13 @@ public class AddNotificationPage extends BasePage {
     }
 
     public void clickSendNow() {
-        moveAsJavascript(btnSendNow);
+        moveAsJavascriptFalse(btnSendNow);
         clickElement(btnSendNow);
         waitForPageLoad();
     }
 
     public void clickCancel() {
-        clickElement(btnCancel);
+        clickElement(btnCancelNoti);
     }
 
     public void clickDraftSave() {
@@ -161,9 +161,9 @@ public class AddNotificationPage extends BasePage {
     }
 
     public void recipientChoice(List<String> values) {
-        moveAsJavascript(txtmail);
+        moveAsJavascriptFalse(txtEmployeeEmai);
         for (String value : values) {
-            sendKeysElement(txtmail, value);
+            sendKeysElement(txtEmployeeEmai, value);
             By onlyChoic = formatLocator(recipients, value);
             clickElement(onlyChoic);
         }
@@ -171,9 +171,7 @@ public class AddNotificationPage extends BasePage {
     }
 
     public String getNotiMessage() {
-        waitForLocator(noticeMessage);
-        waitForPageLoad();
-        return getElement(noticeMessage).getText();
+        return getText(noticeMessage);
     }
 
     public void clickNotiType() {
@@ -191,10 +189,10 @@ public class AddNotificationPage extends BasePage {
     }
 
     public String getNotiType(String value) {
-        By element = formatLocator(notiType, value);
-        moveAsJavascript(element);
-        clickElement(element);
-        return getElement(element).getAttribute("title");
+        By locator = formatLocator(notiType, value);
+        scrollContainerByPixels(ddlContainerScroll, 500);
+        clickWithJS(locator);
+        return waitForElementPresent(locator).getAttribute("title");
     }
 
     public void clickNotiTypeTemplate(String value) {
@@ -217,11 +215,10 @@ public class AddNotificationPage extends BasePage {
         return getText(msgErrorTitleRequired);
     }
 
-    public String setTitle() {
-        moveAsJavascript(txtTitle);
+    public void setTitle() {
+        moveAsJavascriptFalse(txtTitle);
         clearText(txtTitle);
         sendKeysElement(txtTitle, "Test Title " + UUID.randomUUID().toString().substring(0, 4));
-        return getElement(txtTitle).getAttribute("value");
     }
 
     public void setContent(String input) {
@@ -238,11 +235,11 @@ public class AddNotificationPage extends BasePage {
     }
 
     public String getMaxLengthNameButton() {
-        return getElement(txtNameButton).getAttribute("maxlength");
+        return waitForElementPresent(txtNameButton).getAttribute("maxlength");
     }
 
     public String getTitlePreview() {
-        return getElement(lblTitleInPreview).getText();
+        return waitForElementPresent(lblTitleInPreview).getText();
     }
 
     public boolean verifyTitleInPreview() {
@@ -272,7 +269,7 @@ public class AddNotificationPage extends BasePage {
 
     public boolean checkVideoPreview() {
         try {
-            getElement(videoInPreview);
+            waitForElementPresent(videoInPreview);
             return true;
         } catch (TimeoutException e) {
             return false;
@@ -297,7 +294,7 @@ public class AddNotificationPage extends BasePage {
         if (getElements(btnInPreview).isEmpty()) {
             return false;
         } else {
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", getElement(btnInPreview));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", waitForElementPresent(btnInPreview));
             return true;
         }
     }
@@ -336,4 +333,48 @@ public class AddNotificationPage extends BasePage {
         sendKeysElement(txtNameButton, text);
     }
 
+    public String getNameButton() {
+        return getAttributeValue(txtNameButton, "value");
+    }
+
+    public String createDraft() {
+        setTitle();
+        String title = getTitle();
+        clickDraftSave();
+        return title;
+    }
+
+    public String scheduleNotification(String type, String recipient) {
+        clickNotiTemplate();
+        clickNotiTypeTemplate(type);
+        clickNotiTemplate();
+        setTitle();
+        clickFile();
+        clickNotiRecipient("Nhân viên");
+        recipientChoice(Arrays.asList(recipient));
+        clickSetNotification();
+        setDate();
+        setTime();
+        return getTitle();
+    }
+
+    public String sendNotification(String type, String recipient) {
+        clickNotiTemplate();
+        clickNotiTypeTemplate(type);
+        clickNotiTemplate();
+        setTitle();
+        clickFile();
+        clickNotiRecipient("Nhân viên");
+        recipientChoice(Arrays.asList(recipient));
+        return getTitle();
+    }
+
+    public void openUrlInNewTab(String url) {
+        String originalWindow = driver.getWindowHandle();
+        String newWindow = openNewTab(url);
+        driver.switchTo().window(originalWindow);
+        clickSendNow();
+        waitForElementInvisible(btnNotiTemplate);
+        driver.switchTo().window(newWindow);
+    }
 }

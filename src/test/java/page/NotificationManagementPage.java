@@ -4,6 +4,7 @@ import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+
 import java.util.List;
 
 public class NotificationManagementPage extends BasePage {
@@ -23,14 +24,14 @@ public class NotificationManagementPage extends BasePage {
     private By tableRows = By.xpath("//tr[@class='ant-table-row ant-table-row-level-0']");
     private By colCreator = By.xpath("//td[@class='ant-table-cell'][6]");
     private By colTitle = By.xpath("//td[@class='ant-table-cell'][2]");
-    private By colStatus = By.xpath("//div[@class='text___1pEXz']");
+    private By colStatus = By.xpath("//div[contains(@class,'text')]");
     private By btnOptionPage = By.xpath("//span[text()='10 kết quả/ trang']");
     private By btnIconMore = By.xpath("//tr[@class='ant-table-measure-row']/following::tr[1]//button[@type='button']");
     private By btnDelete = By.xpath("//span[text()='Xóa']");
     private By btnEdit = By.xpath("//div[@class='ant-popover ant-popover-placement-bottomRight ']//span[text()='Chỉnh sửa']");
     private By btnDeleteInPopup = By.xpath("   //div[@role='dialog']//span[text()='Xóa']");
-    private By lblTitlePopup = By.xpath("//div[@class='title___2rEa-']");
-    private By lblcontentPopup = By.xpath("//p[@class='desc___1mTx9']");
+    private By lblTitlePopupDelete = By.xpath("//div[@class='ant-modal-content']//div[contains(@class,'title')]");
+    private By lblcontentPopupDelete = By.xpath("//div[@class='ant-modal-content']//p[contains(@class,'desc')]");
     private By noticeMessage = By.xpath("//div[@class='ant-notification-notice-message']");
     private By btnCopy = By.xpath("//span[text()='Sao chép']");
     private By txtTitlePopup = By.xpath("//input[@placeholder='Nhập tiêu đề cho bản sao']");
@@ -38,6 +39,10 @@ public class NotificationManagementPage extends BasePage {
     private static final String createDate = "//p[text()='%s']//ancestor::tr/td[6]";
     private static final String sendDate = "//p[text()='%s']//ancestor::tr/td[10]";
     private static final String creator = "//p[text()='%s']//ancestor::tr/td[7]";
+    private static final String option = "//div[text()='%d kết quả/ trang']";
+    private static final String selectStatus = "//label[@class='ant-checkbox-wrapper']//span[text()='%s']";
+    private static final String selectTitle = "//p[text()='%s']";
+    private static final String selectIconMore = "//p[text()='%s']//ancestor::tr//button";
 
     public String getNotiMessage() {
         waitForLocator(noticeMessage);
@@ -66,11 +71,11 @@ public class NotificationManagementPage extends BasePage {
     }
 
     public String getTitlePopup() {
-        return getText(lblTitlePopup);
+        return getText(lblTitlePopupDelete);
     }
 
     public String getcontentPopup() {
-        return getText(lblcontentPopup);
+        return getText(lblcontentPopupDelete);
     }
 
     public String getCreateDate(String title) {
@@ -112,13 +117,13 @@ public class NotificationManagementPage extends BasePage {
     }
 
     public void clickIconMore(String title) {
-        By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr//button", title));
+        By locator = formatLocator(selectIconMore, title);
         clickElement(locator);
     }
 
     public boolean checkStatusByTitle(String title) {
         By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr//div[@class='text___1pEXz']", title));
-        if ((getElement(locator).getText()).equals("Lưu nháp")) {
+        if (getText(locator).equals("Lưu nháp")) {
             return true;
         }
         return false;
@@ -154,7 +159,7 @@ public class NotificationManagementPage extends BasePage {
                 }
             }
 
-            if (!getElement(btnNextPage).isEnabled()) {
+            if (waitForElementVisible(btnNextPage).isEnabled()) {
                 break;
             }
             clickElement(btnNextPage);
@@ -176,7 +181,7 @@ public class NotificationManagementPage extends BasePage {
     }
 
     public void clickDetail(String title) {
-        By element = By.xpath(String.format("//p[text()='%s']", title));
+        By element = formatLocator(selectTitle, title);
         clickElement(element);
     }
 
@@ -188,7 +193,7 @@ public class NotificationManagementPage extends BasePage {
 
     public Boolean verifyStatusChose(List<String> statuses) {
         for (String status : statuses) {
-            By element = By.xpath(String.format("//label[@class='ant-checkbox-wrapper']//span[text()='%s']", status));
+            By element = formatLocator(selectStatus, status);
             clickElement(element);
         }
         clickElement(btnApply);
@@ -206,10 +211,10 @@ public class NotificationManagementPage extends BasePage {
                 }
             }
 
-            if (!getElement(btnNextPage).isEnabled()) {
+            if (!waitForElementVisible(btnNextPage).isEnabled()) {
                 break;
             }
-            moveAsJavascript(btnNextPage);
+            moveAsJavascriptFalse(btnNextPage);
             clickElement(btnNextPage);
             waitForPageLoad();
         }
@@ -225,14 +230,14 @@ public class NotificationManagementPage extends BasePage {
     }
 
     public boolean verifyPagination(int rowPerPage) {
-        By option = By.xpath(String.format("//div[text()='%s kết quả/ trang']", rowPerPage));
-        clickElement(option);
+        By options = formatLocatorInt(option, rowPerPage);
+        clickElement(options);
         while (true) {
             List<WebElement> rows = driver.findElements(tableRows);
             if (rows.isEmpty()) {
                 return true;
             }
-            if (!getElement(btnNextPage).isEnabled()) {
+            if (!waitForElementVisible(btnNextPage).isEnabled()) {
                 if (rows.size() <= rowPerPage) {
                     return true;
                 } else {
@@ -242,7 +247,7 @@ public class NotificationManagementPage extends BasePage {
             if (rows.size() != rowPerPage) {
                 return false;
             }
-            moveAsJavascript(btnNextPage);
+            moveAsJavascriptFalse(btnNextPage);
             clickElement(btnNextPage);
             waitForPageLoad();
         }
