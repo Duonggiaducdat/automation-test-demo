@@ -37,8 +37,6 @@ public class AddNotificationPage extends BasePage {
     private By inputUploadVideo = By.xpath("//span[text()='Thêm video']/parent::button/preceding-sibling::input");
     private By inputUploadPicture = By.xpath("//span[text()='Thêm ảnh']/parent::button/preceding-sibling::input");
     private By txtLink = By.id("bottom_url");
-    //    private By pictureInPreview = By.xpath("//div[@class='card___3hDsv']");
-//    private By ddlLink = By.xpath("//div[@class='container___5C6f2']/div");
     private By ddlLink = By.xpath("//div[contains(@class,'container')]//div[starts-with(@class,'option') or starts-with(@class,'child')]");
     private By txtNameButton = By.xpath("//input[@placeholder='Nhập tên nút']");
     private By txtEmployeeEmai = By.xpath("//div[contains(@class,'flex')]//div[@class='ant-select-selection-overflow']");//div[@class='flex___2TM1E']//div[@class='ant-select-selection-overflow']
@@ -47,12 +45,10 @@ public class AddNotificationPage extends BasePage {
     private By btnCancelNoti = By.xpath("//span[text()='Hủy']");
     private By btnNotiTemplate = By.xpath("//button[text()='Thông báo mẫu ']");
     private By ddlTemplate = By.xpath("//div[contains(@class,'ant-dropdown ant-dropdown-placement-bottomRight ')]//div[contains(@class,'item')]");
-    //div[@class='item___YuVNm']
     private By btnCancelPopup = By.xpath("//div[@class='ant-modal-confirm-btns']//span[text()='Hủy']");
     private By btnContinuePopup = By.xpath("//div[@class='ant-modal-confirm-btns']//span[text()='Tiếp tục']");
     private By confirmUseTemplatePopup = By.xpath("//div[@class='ant-modal-body']");
     private By imageInCustom = By.xpath("//div[@class='ant-image']//img[contains(@class,'ant-image-img image')]");
-    //    private By imageInPreview = By.xpath("//div[@class='media___15MIe']//img");
     private By txtStaff = By.xpath("//span[contains(@class,'fanpage_tag_content')]");
     private By btnSetNotification = By.xpath("//span[text()='Đặt lịch']");
     private By txtDate = By.id("date");
