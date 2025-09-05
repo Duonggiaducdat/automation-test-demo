@@ -43,6 +43,8 @@ public class NotificationManagementPage extends BasePage {
     private static final String selectStatus = "//label[@class='ant-checkbox-wrapper']//span[text()='%s']";
     private static final String selectTitle = "//p[text()='%s']";
     private static final String selectIconMore = "//p[text()='%s']//ancestor::tr//button";
+    private static final String rowTitle = "//p[text()='%s']//ancestor::tr//button";
+    private static final String rowStatusByTitle = "//p[text()='%s']//ancestor::tr//div[contains(@class,'text')]";
 
     public String getNotiMessage() {
         waitForLocator(noticeMessage);
@@ -96,7 +98,7 @@ public class NotificationManagementPage extends BasePage {
     }
 
     public boolean checkHide(String title) {
-        By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr//button", title));
+        By locator = formatLocator(rowTitle, title);
         List<WebElement> element = driver.findElements(locator);
         if (element.isEmpty()) {
             return true;
@@ -122,7 +124,7 @@ public class NotificationManagementPage extends BasePage {
     }
 
     public boolean checkStatusByTitle(String title) {
-        By locator = By.xpath(String.format("//p[text()='%s']//ancestor::tr//div[@class='text___1pEXz']", title));
+        By locator = formatLocator(rowStatusByTitle, title);
         if (getText(locator).equals("Lưu nháp")) {
             return true;
         }
